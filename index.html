@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cat's Cradle — Interactive Hand String &amp; Video Call Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Hidden video streams (drawn onto main canvas) -->
+    <video id="webcam" playsinline autoplay muted></video>
+    <video id="remote-video" playsinline autoplay></video>
+
+    <!-- Main full-screen render canvas -->
+    <canvas id="stage"></canvas>
+
+    <!-- Top HUD bar -->
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-dot" id="status-dot"></span>
+        <div>
+          <h1>Cat's Cradle</h1>
+          <p id="status-text">Ready — turn on camera or start a video call</p>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-camera" class="btn btn-primary">
+          <span class="btn-icon">📷</span>
+          <span id="btn-camera-label">Turn On Camera</span>
+        </button>
+        <button id="btn-demo" class="btn btn-secondary" title="Interactive virtual hands (drag &amp; scroll)">
+          Virtual Hands
+        </button>
+        <button id="btn-call" class="btn btn-call" title="Create a 2-person video call link">
+          <span>📞</span>
+          <span id="btn-call-label">Video Call</span>
+        </button>
+        <button id="btn-studio" class="btn btn-icon-only" title="Toggle camera background / dark studio mode">
+          🌙
+        </button>
+        <button id="btn-mirror" class="btn btn-icon-only active" title="Toggle mirrored view">
+          ⇄
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Call floating bar -->
+    <div id="call-bar" class="call-bar hidden">
+      <span class="call-badge">
+        <span class="call-pulse"></span>
+        Room <strong id="call-room-code">----</strong>
+      </span>
+      <button id="btn-copy-link" class="btn btn-mini">Copy Invite Link</button>
+      <button id="btn-mute" class="btn btn-mini" title="Mute / unmute microphone">Mic On</button>
+      <button id="btn-swap-source" class="btn btn-mini" title="Switch between real webcam and virtual hands">Use Virtual Cam</button>
+      <button id="btn-end-call" class="btn btn-mini btn-danger">Leave Call</button>
+    </div>
+
+    <!-- Landing / Invite overlay -->
+    <main id="intro-overlay" class="intro-overlay">
+      <div class="intro-card">
+        <div class="intro-badge" id="intro-badge">Interactive Hand Tracking</div>
+        <h2 id="intro-title">Weave Digital Strings Between Your Hands</h2>
+        <p id="intro-desc">
+          Turn on your webcam and hold both hands in view, or invite a friend
+          over a live video call so strings weave directly between your hands
+          and theirs.
+        </p>
+        <div class="intro-buttons">
+          <button id="btn-start-hero" class="btn btn-primary btn-large">
+            Turn On Camera
+          </button>
+          <button id="btn-demo-hero" class="btn btn-secondary btn-large">
+            Virtual Hands (No Cam)
+          </button>
+          <button id="btn-call-hero" class="btn btn-call btn-large">
+            Create Video Call Link
+          </button>
+        </div>
+        <div class="intro-tips" id="intro-tips">
+          <span>✋ Show both hands clearly</span>
+          <span>🖱️ Drag virtual hands when testing without cam</span>
+          <span>📞 Share link to play together</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Error / Notice banner -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Bottom HUD controls -->
+    <footer class="hud-bottom">
+      <div class="control-group">
+        <span class="group-label">Pattern</span>
+        <div class="pill-row" id="pattern-pills">
+          <button class="pill active" data-pattern="classic">Classic Cradle</button>
+          <button class="pill" data-pattern="jacobs">Jacob's Ladder</button>
+          <button class="pill" data-pattern="cup">Cup &amp; Saucer</button>
+          <button class="pill" data-pattern="star">Witch's Star</button>
+          <button class="pill" data-pattern="web">Full Finger Web</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="group-label">Yarn</span>
+        <div class="pill-row" id="theme-pills">
+          <button class="swatch active" data-theme="iridescent" title="Iridescent Prism"></button>
+          <button class="swatch" data-theme="crimson" title="Classic Crimson Yarn"></button>
+          <button class="swatch" data-theme="neon" title="Cyber Cyan &amp; Magenta"></button>
+          <button class="swatch" data-theme="gold" title="Moonlight Gold"></button>
+        </div>
+      </div>
+
+      <div class="control-group metrics">
+        <span class="group-label" id="hands-label">Hands</span>
+        <span id="hands-count" class="metric-value">0 / 2</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

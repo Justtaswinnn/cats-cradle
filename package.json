@@ -1,0 +1,13 @@
+{
+  "name": "cats-cradle-studio",
+  "version": "1.0.0",
+  "description": "Interactive webcam & WebRTC Cat's Cradle string physics studio",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
